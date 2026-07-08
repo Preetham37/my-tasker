@@ -1,0 +1,87 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+header{
+    display: flex;
+    justify-content: center;
+    border: 3px solid black;
+    margin: 5px 5px 0 5px;
+    background-color: #454140;
+    padding: 10px;
+}
+nav{
+    display: flex;
+    gap: 20px;
+    padding: 5px 20px;
+    margin: 0 5px;
+    background-color: #bd5734;
+    border: 3px solid black;
+    border-top: none;
+}
+.navlink{
+    text-decoration: none;
+    font-family: 'Times New Roman', Times, serif;
+    color: black;
+    padding: 5px;
+    transition: border-radius 0.3s,background-color 0.3s;
+}
+.navlink:hover{
+    border-radius: 10px;
+    background-color:#a79e84;
+
+
+}
+
+main{
+    margin: 0 5px;
+    padding: 10px;
+    border: 3px solid black;
+    border-top: none;
+    background-color: #a79e84;
+    
+}
+.inputSection{
+    display: flex;
+    justify-content: center;
+    margin: 10px;
+    gap: 20px;
+    
+}
+
+.TaskInput{
+    border: 3px solid black;
+    border-radius: 20px;
+    padding: 10px;
+}
+.addButton{
+    padding: 10px;
+    border-radius: 20px;
+    background-color: #7a3b2e;
+}
+
+.divhtml{
+    display: flex;
+    justify-content: space-between;
+    border: 3px solid black;
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 10px;
+
+}
+.task{
+    display: flex;
+    align-items: center;
+    gap: 20px
+    ;
+}
+.checkbox{
+    height: 19px;
+    width: 19px;
+}
+
+.delete{
+    border-radius: 20px;
+    padding: 10px;
+}
