@@ -61,24 +61,33 @@ main{
     background-color: #7a3b2e;
 }
 
-.divhtml{
-    display: flex;
-    justify-content: space-between;
+.taskContainer{
+   
     border: 3px solid black;
     padding: 10px 20px;
-    margin: 10px;
+    margin: 20px;
     border-radius: 10px;
+
 
 }
 .task{
     display: flex;
     align-items: center;
-    gap: 20px
+    justify-content: space-between
     ;
 }
 .checkbox{
-    height: 19px;
-    width: 19px;
+    height: 20px;
+    width: 20px;
+}
+.newTaskSection{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background-color: #695f5d;
+    padding: 10px;
+    margin: 20px;
+    border-radius: 10px;
 }
 
 .delete{

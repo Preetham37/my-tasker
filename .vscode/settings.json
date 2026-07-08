@@ -7,6 +7,7 @@
   "editor.suggestOnTriggerCharacters": true,
   "editor.inlineSuggest.enabled": true,
   "cSpell.words": [
-    "inputsec"
+    "inputsec",
+    "parentelement"
   ]
 }
