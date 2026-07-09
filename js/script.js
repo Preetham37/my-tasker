@@ -1,27 +1,44 @@
 let taskInput=document.getElementById("TaskInput");
 let addButton=document.getElementById("addButton");
-let taskContainer=document.getElementById("taskContainer")
+let main=document.getElementById("main")
 let countOfList=0;
 let tasksList=[];
 
 
 
-addButton.addEventListener("click",function(){
-    let taskInfo=taskInput.value;
-    if(taskInfo!==""){
-        addTask(taskInfo);
-        renderUi();
+main.addEventListener("click",function(event){
+    if(event.target.className=="addButton"){
+        let taskInfo=taskInput.value;
+        if(taskInfo!==""){
+            addTask(taskInfo);
+            renderUi();
         
-    };
-    taskInput.value = "";
-    
-});
+        };
+        taskInput.value = "";
+    }
 
-taskContainer.addEventListener("click",function(event){
     if(event.target.className=="delete"){
         deleteTask(event.target.id);
     }
+    if(event.target.className=="checkbox"){
+        checkbox(event.target.id)
+    }
+    
 })
+function checkbox(checkboxid){
+    console.log(checkboxid)
+    let taskfound=tasksList.find(function(task){
+        return Number(checkboxid)===task.id
+    });
+    if (taskfound.completed!=true){
+    taskfound.completed=true;
+    }
+    else{
+        taskfound.completed=false;
+    }
+    
+    renderUi()
+};
 
 function addTask(taskInfo){
     countOfList=countOfList+1;
@@ -39,9 +56,10 @@ function renderUi(){
         let task=tasksList[i];
         let newTask=document.createElement("div")
         newTask.className="task";
+
         newTask.innerHTML=`
         <section class="newTaskSection">
-                <input type="checkbox" id="${task.id}" class="checkbox">
+                <input type="checkbox" id="${task.id}" class="checkbox" ${task.completed?"checked":""}>
                 <label for="${task.id}">${task.id}.${task.name}</label>
             </section>
             <button class="delete" id="${task.id}" >delete</button>

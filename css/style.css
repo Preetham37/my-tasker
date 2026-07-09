@@ -76,10 +76,7 @@ main{
     justify-content: space-between
     ;
 }
-.checkbox{
-    height: 20px;
-    width: 20px;
-}
+
 .newTaskSection{
     display: flex;
     justify-content: center;
