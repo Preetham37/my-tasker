@@ -3,7 +3,8 @@ let addButton=document.getElementById("addButton");
 let main=document.getElementById("main")
 let countOfList=0;
 let tasksList=[];
-
+getDataFromLOcal();
+renderUi();
 
 
 main.addEventListener("click",function(event){
@@ -11,6 +12,7 @@ main.addEventListener("click",function(event){
         let taskInfo=taskInput.value;
         if(taskInfo!==""){
             addTask(taskInfo);
+            storeDataLocal();
             renderUi();
         
         };
@@ -25,28 +27,19 @@ main.addEventListener("click",function(event){
     }
     
 })
-function checkbox(checkboxid){
-    console.log(checkboxid)
-    let taskfound=tasksList.find(function(task){
-        return Number(checkboxid)===task.id
-    });
-    if (taskfound.completed!=true){
-    taskfound.completed=true;
-    }
-    else{
-        taskfound.completed=false;
-    }
-    
-    renderUi()
-};
 
 function addTask(taskInfo){
+    if(tasksList.length===0){
+            countOfList=0;
+        };
     countOfList=countOfList+1;
     tasksList.push({
         id:countOfList,
         name:taskInfo,
         completed:false
     });    
+    
+
     
 };
 
@@ -67,14 +60,41 @@ function renderUi(){
         taskContainer.append(newTask);
     };
     
-
 };
-
-
 
 function deleteTask(id){
     tasksList=tasksList.filter(function(task){
         return task.id!==Number(id);
     });
+    storeDataLocal();
     renderUi();
+};
+
+function checkbox(checkboxid){
+    let task=tasksList.find(function(task){
+        return Number(checkboxid)===task.id
+    });
+    task.completed=!task.completed
+    storeDataLocal();
+    renderUi();
+};
+
+function storeDataLocal(){
+    localStorage.setItem("localTasks",JSON.stringify(tasksList));
+};
+function getDataFromLOcal(){
+    let localStorages=localStorage.getItem("localTasks");
+    if(localStorages!=null){
+        tasksList=JSON.parse(localStorages);
+        
+        if(tasksList.length>0){
+            countOfList=tasksList[tasksList.length-1].id;
+        }
+        else if(tasksList.length===0){
+            countOfList=0;
+        }
+
+    };
+
+
 };
