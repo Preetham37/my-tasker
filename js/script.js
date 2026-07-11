@@ -6,7 +6,6 @@ let tasksList=[];
 getDataFromLOcal();
 renderUi();
 
-
 main.addEventListener("click",function(event){
     if(event.target.className=="addButton"){
         let taskInfo=taskInput.value;
@@ -24,6 +23,9 @@ main.addEventListener("click",function(event){
     }
     if(event.target.className=="checkbox"){
         checkbox(event.target.id)
+    }
+    if(event.target.className=="newtaskname"){
+        newNameUsingPrompt(event.target.id);
     }
     
 })
@@ -55,6 +57,7 @@ function renderUi(){
                 <input type="checkbox" id="${task.id}" class="checkbox" ${task.completed?"checked":""}>
                 <label for="${task.id}">${task.id}.${task.name}</label>
             </section>
+            <button class="newtaskname" id="${task.id}">📝edit</button>
             <button class="delete" id="${task.id}" >delete</button>
         `;
         taskContainer.append(newTask);
@@ -97,4 +100,24 @@ function getDataFromLOcal(){
     };
 
 
+};
+
+function newNameUsingPrompt(taskid){
+    let task=tasksList.find(function(task){return task.id===Number(taskid)});
+    let newName=prompt("enter the fucking new name");
+    console.log(newName)
+    if(newName===null){
+        alert("Edit cancelled.")
+    }
+    else if(newName.trim()!=""){
+        task.name=newName;
+        storeDataLocal();
+        renderUi();
+    }
+    else
+    {
+        alert("enter valid name")
+    }
+    storeDataLocal();
+    renderUi();
 };
