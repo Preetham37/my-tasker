@@ -1,16 +1,18 @@
 let taskInput=document.getElementById("TaskInput");
 let addButton=document.getElementById("addButton");
 let main=document.getElementById("main")
+let searchButton=document.getElementById("searchButton")
+let searchInput=document.getElementById("searchInput")
 let countOfList=0;
 let editingTaskObject=null;
 let isEditing=false;
 let tasksList=[];
 getDataFromLOcal();
-renderUi();
+searchTasks();
 
 main.addEventListener("click",function(event){
     if(event.target.className=="addButton"){
-        if(isEditing){
+        if(isEditing){  
             console.log(event.target.id)
             if(taskInput.value.trim()==="")
                 {
@@ -18,8 +20,7 @@ main.addEventListener("click",function(event){
                 }
             else{
                 editCompleted();
-                storeDataLocal();
-                renderUi();
+                refreshApp()
         }
             
         }
@@ -28,8 +29,7 @@ main.addEventListener("click",function(event){
             let taskInfo=taskInput.value;
         if(taskInfo.trim()!==""){
             addTask(taskInfo);
-            storeDataLocal();
-            renderUi();
+            refreshApp()
         
         };
         taskInput.value = "";
@@ -37,16 +37,23 @@ main.addEventListener("click",function(event){
         
     }
 
-    if(event.target.className=="delete"){
+    if(event.target.className=="deleteButton"){
         deleteTask(event.target.id);
     }
     if(event.target.className=="checkbox"){
         checkbox(event.target.id)
     }
-    if(event.target.className=="newtaskname"){
+    if(event.target.className=="editButton"){
         editTask(event.target.id);
     }
+    if(event.target.className=="searchButton"){
+        searchTasks()
+    }
     
+})
+
+searchInput.addEventListener("input",function(){
+    searchTasks();
 })
 
 function addTask(taskInfo){
@@ -67,21 +74,24 @@ function addTask(taskInfo){
     
 };
 
-function renderUi()
+function renderUi(List)
 {
     taskContainer.innerHTML='';
-    for(let i=0; i<tasksList.length;i++)
+    for(let i=0; i<List.length;i++)
         {
-        let task=tasksList[i];
+        let task=List[i];
         let newTask=document.createElement("div")
         newTask.className="task";
         newTask.innerHTML=`
         <section class="newTaskSection">
                 <input type="checkbox" id="${task.id}" class="checkbox" ${task.completed?"checked":""}>
-                <label for="${task.id}">${task.id}.${task.name}</label>
+                <label for="${task.id}">${task.id}. ${task.name}</label>
             </section>
-            <button class="newtaskname" id="${task.id}">📝edit</button>
-            <button class="delete" id="${task.id}" >delete</button>
+            <section class="actions">
+            <button class="editButton" id="${task.id}">📝edit</button>
+            <button class="deleteButton" id="${task.id}" >delete</button>
+            </section>
+            
         `;
         taskContainer.append(newTask);
     };
@@ -104,8 +114,7 @@ function deleteTask(id)
             countOfList=0;
         }
 
-    storeDataLocal();
-    renderUi();
+    refreshApp()
 };
 
 function checkbox(checkboxid)
@@ -115,8 +124,7 @@ function checkbox(checkboxid)
         return Number(checkboxid)===task.id
     });
     task.completed=!task.completed
-    storeDataLocal();
-    renderUi();
+    refreshApp()
 };
 
 function storeDataLocal()
@@ -154,8 +162,7 @@ function newNameUsingPrompt(taskid)
     else if(newName.trim()!="")
     {
         task.name=newName;
-        storeDataLocal();
-        renderUi();
+        refreshApp()
     }
 
     else
@@ -163,8 +170,7 @@ function newNameUsingPrompt(taskid)
         alert("enter valid name")
     }
     
-    storeDataLocal();
-    renderUi();
+    refreshApp()
 };
 
 function editTask(id)
@@ -183,6 +189,25 @@ function editCompleted()
     editingTaskObject=null;
     isEditing=false;
         addButton.textContent="Add Task"
-        taskInput.value=""
-    
+        taskInput.value=""    
+}
+function searchTasks(){
+    let searchOutPut=[];
+    let query=searchInput.value.toLowerCase();
+    if (query.trim()==""){
+        searchOutPut=tasksList
+    }
+    else{
+        searchOutPut=tasksList.filter(function(task){
+            return (task.name.toLowerCase().includes(query))
+        })
+    }
+   
+    renderUi(searchOutPut)
+ 
+}
+function refreshApp()
+{
+    storeDataLocal();
+    searchTasks();
 }

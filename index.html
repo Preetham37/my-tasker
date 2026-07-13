@@ -1,22 +1,32 @@
 <!DOCTYPE html>
 <html>
-    <head><title>TO DO APPLICATION</title><link rel="stylesheet" href="css/style.css"></head>
+    <head><title>TO DO APPLICATION</title><link rel="stylesheet" href="css/style.css">
+        <!-- Google Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    </head>
     <body>
         <header><h1>MY TO DO APP</h1></header>
         <nav>
-            <a class="navlink" href="login.html">login</a>
-            <a class="navlink" href="register.html">register</a>
-            <a class="navlink" href="dashboard.html">dashboard</a>
-            <a class="navlink" href="testpage.html">Test Page</a>
+            <a href="index.html" class="active">HOME</a>
+            <a href="login.html">LOGIN</a>
+            <a href="register.html">REGISTER</a>
+            <a href="dashboard.html">DASHBOARD</a>
+            <a href="testpage.html">TEST PAGE</a>
         </nav>
         <main id="main">
             <section class="inputSection">
-                <input 
-                id="TaskInput" 
-                class="TaskInput" 
-                type="text" 
-                placeholder="Enter Your Task Name">
-                <button id="addButton" class="addButton">ADD TASK</button>
+                <label for="TaskInput">What's your next task?</label>
+                <input id="TaskInput" class="TaskInput" type="text" placeholder="Enter Your Task Name">
+                <button id="addButton" class="addButton">+ ADD TASK</button>
+            </section>
+            <section class="search">
+                <div>
+                    <input type="text" id="searchInput" placeholder="search">
+                    <button id="searchButton" class="searchButton">search</button>
+                </div>
+                
             </section>
             <div class="taskContainer" id="taskContainer">
                 
