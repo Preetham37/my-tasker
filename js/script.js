@@ -3,11 +3,15 @@ let addButton=document.getElementById("addButton");
 let main=document.getElementById("main")
 let searchButton=document.getElementById("searchButton")
 let searchInput=document.getElementById("searchInput")
+let sortCondition="all";
+let sortedList=[];
+let searchOutPut=[];
 let countOfList=0;
 let editingTaskObject=null;
 let isEditing=false;
 let tasksList=[];
 getDataFromLOcal();
+sortData();
 searchTasks();
 
 main.addEventListener("click",function(event){
@@ -47,13 +51,17 @@ main.addEventListener("click",function(event){
         editTask(event.target.id);
     }
     if(event.target.className=="searchButton"){
-        searchTasks()
+        searchTasks();
+    }
+    if(event.target.className=="sort"){
+        sortCondition=(event.target.id)
+        sortData()
     }
     
 })
 
 searchInput.addEventListener("input",function(){
-    searchTasks();
+    searchTasks();;
 })
 
 function addTask(taskInfo){
@@ -192,22 +200,45 @@ function editCompleted()
         taskInput.value=""    
 }
 function searchTasks(){
-    let searchOutPut=[];
+    
     let query=searchInput.value.toLowerCase();
     if (query.trim()==""){
-        searchOutPut=tasksList
+        searchOutPut=sortedList
     }
     else{
-        searchOutPut=tasksList.filter(function(task){
+        searchOutPut=sortedList.filter(function(task){
             return (task.name.toLowerCase().includes(query))
         })
     }
-   
     renderUi(searchOutPut)
- 
+    
 }
+
+function sortData(){
+    if(sortCondition==="true")
+    {
+        sortCondition="true"
+        sortedList=tasksList.filter(function(task){
+            return(task.completed)
+        })
+    }
+    else if(sortCondition==="false")
+    {
+        sortCondition="false"
+        sortedList=tasksList.filter(function(task){
+            console.log(task.id)
+            return(!task.completed)
+        })
+    }
+    else{
+        sortedList=tasksList
+    }
+    renderUi(sortedList)
+}
+
 function refreshApp()
 {
     storeDataLocal();
-    searchTasks();
+    sortData();
+    searchTasks();;
 }
