@@ -1,5 +1,13 @@
-main{
-    display: block;
-    padding: 10px;
+header{
+    display: flex;
+    justify-content: center;
+    background-color: darkseagreen;
+    border-radius: 20px;
+    margin: 50px;
+    padding: 20px;
+}
+header:hover{
+    background-color: gold;
+    padding: 90px;
 
 }
